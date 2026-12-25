@@ -1,0 +1,138 @@
+{
+ "title": "The Kid Who Could Phase Through Anything",
+ "fps": 30,
+ "vo": "audio/narration.mp3",
+ "note": "frame 1 = 0.00 s; shot starts locked to word starts in audio/words.json; \"title\" = the chapter name in the preview player",
+ "shots": [
+  {
+   "id": "S01",
+   "set": "house",
+   "f0": 1,
+   "f1": 123,
+   "vo": "One morning, Max woke up... and fell right through his bed!",
+   "action": "the alarm rings, Max sits up (1.1 s), glows and phases down through the bed and the floor (2.2 s), lands in the kitchen (3.4 s)",
+   "cam": "side cut-away of the house, bedroom above the kitchen; the camera tilts down with the fall",
+   "title": "Falls through the bed"
+  },
+  {
+   "id": "S02",
+   "set": "house",
+   "f0": 124,
+   "f1": 198,
+   "vo": "Turns out, he could phase through anything.",
+   "action": "Max lies on the kitchen floor, stares at his see-through blue hand, scared then amazed",
+   "cam": "close-up from above, dolly in",
+   "title": "The power"
+  },
+  {
+   "id": "S03",
+   "set": "school",
+   "f0": 199,
+   "f1": 249,
+   "vo": "Lunch line? Skipped.",
+   "action": "he walks straight through the lunch line; three kids jump in surprise",
+   "cam": "side view, tracking with him",
+   "title": "Lunch line"
+  },
+  {
+   "id": "S04",
+   "set": "school",
+   "f0": 250,
+   "f1": 306,
+   "vo": "Locked door? No problem.",
+   "action": "a locked door with a padlock rattles; he walks through it, a ripple on the door",
+   "cam": "corridor, still camera then a small push",
+   "title": "Locked door"
+  },
+  {
+   "id": "S05",
+   "set": "school",
+   "f0": 307,
+   "f1": 339,
+   "vo": "Cool, right?",
+   "action": "he poses, proud",
+   "cam": "low-angle hero shot",
+   "title": "Cool, right?"
+  },
+  {
+   "id": "S06",
+   "set": "school",
+   "f0": 340,
+   "f1": 420,
+   "vo": "But... he couldn't turn it off.",
+   "action": "his glow flickers on and off; his backpack drops through him",
+   "cam": "medium, slight shake",
+   "title": "Can't turn it off"
+  },
+  {
+   "id": "S07",
+   "set": "house",
+   "f0": 421,
+   "f1": 471,
+   "vo": "Spoon? Gone.",
+   "action": "a spoon falls through his hand onto the floor",
+   "cam": "close-up on the table",
+   "title": "Spoon"
+  },
+  {
+   "id": "S08",
+   "set": "house",
+   "f0": 472,
+   "f1": 528,
+   "vo": "Chair? Hello, basement!",
+   "action": "the chair creaks; he sinks through it and the floor into the basement, lands on a box",
+   "cam": "side cut-away kitchen to basement, tilt down",
+   "title": "Chair to basement"
+  },
+  {
+   "id": "S09",
+   "set": "house",
+   "f0": 529,
+   "f1": 618,
+   "vo": "Even Mom's hugs... went right through him.",
+   "action": "Mom opens her arms; he runs through her, her arms close on air",
+   "cam": "wide side view",
+   "title": "Mom's hug"
+  },
+  {
+   "id": "S10",
+   "set": "house",
+   "f0": 619,
+   "f1": 732,
+   "vo": "Mom said, \"Breathe, Max. Nice and slow.\"",
+   "action": "Mom kneels and talks to him calmly",
+   "cam": "over Mom's shoulder to Max, slow push in",
+   "title": "Breathe"
+  },
+  {
+   "id": "S11",
+   "set": "house",
+   "f0": 733,
+   "f1": 825,
+   "vo": "And for the first time... he felt the hug.",
+   "action": "the glow fades; the hug finally holds",
+   "cam": "medium close, slow orbit",
+   "title": "The real hug"
+  },
+  {
+   "id": "S12",
+   "set": "house",
+   "f0": 826,
+   "f1": 972,
+   "vo": "Now Max controls his power... and only uses it for really important things.",
+   "action": "Max and Mom at the table; he dips a hand into the table and pulls it back with a grin",
+   "cam": "medium two-shot",
+   "title": "In control"
+  },
+  {
+   "id": "S13",
+   "set": "house",
+   "f0": 973,
+   "f1": 1050,
+   "vo": "Like escaping homework.",
+   "action": "the homework sheet lands; he sinks through the floor and escapes",
+   "cam": "medium, still; hold the last 0.7 s",
+   "title": "Escaping homework"
+  }
+ ]
+}

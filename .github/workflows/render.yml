@@ -1,0 +1,108 @@
+name: Render Kota Prikitiw 4K
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_chunks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check browser
+        run: |
+          which google-chrome || which chromium || which chromium-browser
+          google-chrome --version || true
+
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          START=$(( ${{ matrix.chunk }} * 95 + 1 ))
+          END=$(( (${{ matrix.chunk }} + 1) * 95 ))
+          python3 scripts/render_chunk.py --start "$START" --end "$END" --mb 1
+
+      - name: Upload chunk frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-chunk-${{ matrix.chunk }}
+          path: three/frames/f_*.png
+          compression-level: 0
+          if-no-files-found: error
+
+  encode:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-chunk-*
+          merge-multiple: true
+          path: all_frames
+
+      - name: Install ffmpeg and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil fontconfig
+
+      - name: Install Bangers font for exact metrics
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cp three/lib/fonts/Bangers-Regular.ttf ~/.local/share/fonts/
+          fc-cache -f
+
+      - name: Verify all 1520 frames
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          missing = [
+              f for f in range(1, 1521)
+              if not (os.path.isfile(f'all_frames/f_{f:04d}.png') and os.path.getsize(f'all_frames/f_{f:04d}.png') > 0)
+          ]
+          if missing:
+              sys.exit(f'Missing {len(missing)} frames: {missing[:15]}')
+          print('Verified all 1520 PNG frames present and non-empty.')
+          PY
+
+      - name: Generate captions.ass
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          import captions
+          ev, st = captions.load_config('captions.json')
+          captions.write_ass(ev, 'captions.ass', **st)
+          print(f'Generated captions.ass with {len(ev)} events, style={st}')
+          PY
+          head -n 25 captions.ass
+
+      - name: Encode 4K YouTube-ready MP4 (libx264 CRF 14, bt709, 256k AAC)
+        run: |
+          mkdir -p render
+          ffmpeg -v warning -y -framerate 30 -start_number 1 -i all_frames/f_%04d.png \
+            -i audio/soundtrack.wav \
+            -vf "scale=2160:3840:flags=lanczos,unsharp=3:3:0.35:3:3:0.0,subtitles=captions.ass:fontsdir='three/lib/fonts',format=yuv420p" \
+            -map 0:v -map 1:a -frames:v 1520 -t 50.67 \
+            -c:v libx264 -crf 14 -preset slow -profile:v high -level 5.1 \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+            -c:a aac -b:a 256k -ar 48000 -movflags +faststart \
+            render/film.mp4
+          ls -lh render/
+          ffprobe -hide_banner -v error -show_format -show_streams render/film.mp4
+
+      - name: Upload final 4K MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: kota-prikitiw-4k-mp4
+          path: render/film.mp4
+          compression-level: 0
+          if-no-files-found: error

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview</title>
+<link rel="stylesheet" href="lib/player.css">
+<script type="importmap">
+{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}
+</script>
+</head>
+<body>
+<!-- The preview player: the scene renders live in the browser, driven by the soundtrack's clock.
+     Paths are relative to this folder (three/). Every file is optional: no soundtrack = silent clock, no captions.json =
+     no subtitles, no shots.json = no chapters. ?scene=s02.js plays another scene file. -->
+<main id="app">
+  <section class="player" id="player">
+    <div id="stage"></div>
+    <div id="caption" aria-live="off"></div>
+    <button id="bigplay" aria-label="Play"></button>
+    <div id="controls">
+      <div id="progress" role="slider" aria-label="Seek" tabindex="0">
+        <div id="segments"></div>
+        <div id="hovertip"></div>
+        <div id="thumb"></div>
+      </div>
+      <div class="row">
+        <button id="play" aria-label="Play (Space)"></button>
+        <button id="prevch" aria-label="Previous chapter ([)"></button>
+        <button id="nextch" aria-label="Next chapter (])"></button>
+        <div class="vol">
+          <button id="mute" aria-label="Mute (M)"></button>
+          <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+        </div>
+        <span id="time">0:00 / 0:00</span>
+        <span id="chname"></span>
+        <span class="grow"></span>
+        <button id="cc" aria-label="Subtitles (C)">CC</button>
+        <button id="settings" aria-label="Settings"></button>
+        <button id="full" aria-label="Fullscreen (F)"></button>
+      </div>
+      <div id="menu" hidden>
+        <label>Speed <select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+        <label>Quality <select id="quality"><option value="1">Full 1080x1920</option><option value="0.5">Half (smoother on slow PCs)</option></select></label>
+        <label><input id="loop" type="checkbox"> Loop</label>
+      </div>
+    </div>
+  </section>
+  <div class="sidecol">
+  <aside id="side">
+    <h1 id="title">Preview</h1>
+    <h2>Chapters</h2>
+    <ol id="chapters"></ol>
+    <p id="perf"></p>
+    <details>
+      <summary>Keys</summary>
+      <p>Space play/pause · ← → one frame · Shift+← → one second · [ ] chapters · M mute · C subtitles · F fullscreen</p>
+    </details>
+    <p class="note">Preview renders live without motion blur. The MP4 render adds motion blur and burns the subtitles in.</p>
+  </aside>
+  <p class="credit"><a href="https://github.com/bangtutorial/bang-animation-roblox" target="_blank" rel="noopener">bang-animation-roblox</a> by <a class="author" href="https://www.youtube.com/@bangtutorial" target="_blank" rel="noopener">Bang Tutorial</a></p>
+  </div>
+</main>
+<script>
+  window.PLAYER = { audio: '../audio/soundtrack.wav', captions: '../captions.json', shots: '../shots.json' };
+</script>
+<script type="module">
+const file = new URLSearchParams(location.search).get('scene') || 'scene.js';
+if (!/^[\w./-]+\.js$/.test(file) || file.includes('..')) throw new Error('bad scene name: ' + file);
+import('./' + file);
+</script>
+</body>
+</html>

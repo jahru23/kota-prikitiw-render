@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blocky avatar short · three.js</title>
+<style>
+html,body{margin:0;height:100%;background:#111;overflow:hidden}
+canvas{display:block}
+#hud{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;background:#0009;padding:4px 8px;border-radius:4px}
+</style>
+<script type="importmap">
+{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}
+</script>
+</head>
+<body>
+<!-- The scene page (editing, stills): Space = play/pause, arrow keys = one frame, ?f=45 opens at frame 45,
+     ?scene=other.js loads another scene file. The review page for the user is player.html; render.py uses ?export=all. -->
+<script>
+// a headless render (render.py) needs to hear about failures, e.g. no WebGL on this machine
+if (new URLSearchParams(location.search).has('export')) {
+  const tell = (m) => fetch('/status', { method: 'POST', body: JSON.stringify({ error: String(m) }) });
+  addEventListener('error', (e) => tell(e.message));
+  addEventListener('unhandledrejection', (e) => tell(e.reason && e.reason.message || e.reason));
+}
+</script>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const file = q.get('scene') || 'scene.js';
+if (!/^[\w./-]+\.js$/.test(file) || file.includes('..')) throw new Error('bad scene name: ' + file);
+import('./' + file);
+</script>
+</body>
+</html>

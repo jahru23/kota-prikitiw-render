@@ -1,0 +1,15 @@
+{
+  "words": "audio/words.json",
+  "script": "narration.txt",
+  "keys": [
+    "PRIKITIW", "MAKAN", "MAIN", "PULANG", "SATE",
+    "MATEMATIKAKU", "KUCINGKU", "MEONG", "MALU", "NEKAT",
+    "ROTI", "BERHENTI", "MEMBEKU", "DIBUKA", "NENGOK",
+    "BERGERAK", "TERIAK"
+  ],
+  "y": 1240,
+  "size": 160,
+  "chunk": 3,
+  "safe": 0.15,
+  "font": "Bangers"
+}

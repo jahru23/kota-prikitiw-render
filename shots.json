@@ -1,0 +1,39 @@
+{
+  "title": "Kota Prikitiw",
+  "fps": 30,
+  "duration": 50.67,
+  "chapters": [
+    { "f": 1, "title": "Aturan Kota Prikitiw" },
+    { "f": 108, "title": "Makan, Main, Pulang" },
+    { "f": 256, "title": "Tukang Sate" },
+    { "f": 367, "title": "Pak Guru Matematika" },
+    { "f": 469, "title": "Kucingku Ikutan" },
+    { "f": 579, "title": "Aku Malu Banget" },
+    { "f": 714, "title": "Nekat Ambil Roti" },
+    { "f": 835, "title": "Semuanya Membeku" },
+    { "f": 1187, "title": "Teriak Prikitiw!" },
+    { "f": 1359, "title": "Nggak Malu Lagi" }
+  ],
+  "shots": [
+    { "id": "S01", "f0": 1, "f1": 107, "vo": "Di kota ini, kalau mau sesuatu, kamu harus bilang prikitiw.", "action": "Aerial crane down into Kota Prikitiw square revealing the Prikitiw rule monument.", "cam": "Aerial crane down" },
+    { "id": "S02", "f0": 108, "f1": 154, "vo": "Mau makan, prikitiw.", "action": "Bimo sits happily at the dining veranda table with rice & egg, raising a hand.", "cam": "Medium push-in" },
+    { "id": "S03", "f0": 155, "f1": 198, "vo": "Mau main, prikitiw.", "action": "Bimo and Teman Main cheer beside the colorful playground slide.", "cam": "Whip in, dynamic low track" },
+    { "id": "S04", "f0": 199, "f1": 255, "vo": "Mau pulang, prikitiw juga.", "action": "Bimo waves and skips along the sunlit cobblestone sidewalk toward home.", "cam": "Side tracking shot" },
+    { "id": "S05", "f0": 256, "f1": 366, "vo": "Tukang sate depan rumahku, setiap bakar sate, prikitiw.", "action": "Tukang Sate grills skewers over glowing embers at his gerobak with rising smoke.", "cam": "Push-in over cart, whip out" },
+    { "id": "S06", "f0": 367, "f1": 468, "vo": "Guru matematikaku, sebelum mulai pelajaran, prikitiw dulu.", "action": "Pak Guru in batik shirt waves in front of the green chalkboard before class.", "cam": "Whip in, medium tracking" },
+    { "id": "S07", "f0": 469, "f1": 578, "vo": "Bahkan kucingku, kalau minta makan, meong, prikitiw.", "action": "Sculpted orange cat sits by its fish bowl opening its jaw to meow at Bimo.", "cam": "Low close-up on cat & bowl" },
+    { "id": "S08", "f0": 579, "f1": 713, "vo": "Aku malu banget. Masa jajan aja harus teriak prikitiw di depan semua orang?", "action": "Bimo stands embarrassed outside the bakery as townspeople stroll past.", "cam": "Medium pull-back showing crowd" },
+    { "id": "S09", "f0": 714, "f1": 770, "vo": "Suatu hari, aku nekat.", "action": "Close-up on Bimo shifting from shy to mischievous determination.", "cam": "Dramatic push-in" },
+    { "id": "S10", "f0": 771, "f1": 834, "vo": "Aku ambil roti di toko tanpa bilang apa-apa.", "action": "Bimo sneaks inside the bakery and grabs a crusty bread loaf from the counter.", "cam": "Tracking shot into bakery" },
+    { "id": "S11", "f0": 835, "f1": 916, "vo": "Tiba-tiba, semuanya berhenti.", "action": "Town freezes mid-motion, smoke halts, sky shifts overcast.", "cam": "Wide freeze reveal" },
+    { "id": "S12", "f0": 917, "f1": 964, "vo": "Roti di tanganku membeku.", "action": "The bread loaf in Bimo's hand flashes icy cyan with a frost ripple.", "cam": "Close-up on hand & frozen bread" },
+    { "id": "S13", "f0": 965, "f1": 1016, "vo": "Pintu toko nggak bisa dibuka.", "action": "Bimo tugs at the bakery glass door; it rattles violently but refuses to open.", "cam": "Tight shot at door hinge" },
+    { "id": "S14", "f0": 1017, "f1": 1075, "vo": "Semua orang nengok ke arahku.", "action": "Every frozen townsperson snaps their head sharply toward Bimo.", "cam": "Over-shoulder crowd turn" },
+    { "id": "S15", "f0": 1076, "f1": 1186, "vo": "Ternyata, kota ini cuma bergerak kalau ada yang bilang, Prikitiw!", "action": "Slow orbit around Bimo holding the frozen bread in the eerie frozen town.", "cam": "Hero orbit" },
+    { "id": "S16", "f0": 1187, "f1": 1279, "vo": "Aku tarik napas panjang, terus teriak sekeras-kerasnya.", "action": "Bimo inhales deeply, throws head back and arms wide to wind up.", "cam": "Rising low-angle push-in" },
+    { "id": "S17", "f0": 1280, "f1": 1310, "vo": "Prikitiw!", "action": "Massive shout with golden-cyan shockwave ring bursting across the town square.", "cam": "Dynamic pull-back" },
+    { "id": "S18", "f0": 1311, "f1": 1358, "vo": "Semuanya bergerak lagi.", "action": "Sky turns sunny day, bread thaws, bakery door swings open, crowd cheers.", "cam": "Wide celebratory sweep" },
+    { "id": "S19", "f0": 1359, "f1": 1423, "vo": "Sejak hari itu, aku nggak malu lagi.", "action": "Bimo walks proudly down the sunny town street holding his warm bread.", "cam": "Backward tracking shot" },
+    { "id": "S20", "f0": 1424, "f1": 1520, "vo": "Mau apapun, aku selalu bilang, Prikitiw!", "action": "Full cast and orange cat cheer together around Bimo in front of the bakery.", "cam": "Wide pull-back & final hold" }
+  ]
+}
